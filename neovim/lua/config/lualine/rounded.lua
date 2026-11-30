@@ -17,8 +17,8 @@ local MODE_NAMES = {
 }
 
 local LSP_SHORT_NAMES = {
-    pyright = "py",
-    tsserver = "ts",
+    ruff = "py",
+    ts_ls = "ts",
     rust_analyzer = "rs",
     lua_ls = "lua",
     clangd = "clangd",

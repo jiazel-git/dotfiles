@@ -7,9 +7,9 @@ _Opts.lsp = {
     preference = {
         "clangd",
         "gopls",
-        "pyright",
+        "ruff",
         "lua_ls",
-        "tsserver",
+        "ts_ls",
         "rust_analyzer",
     },
 }

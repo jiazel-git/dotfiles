@@ -20,11 +20,6 @@ _Opts.override_by_filename = {
         color = "#f1502f",
         name = "Gitignore",
     },
-    ["cpp"] = {
-        icon = "",
-        color = "#89B4FA",
-        name = "Cpp",
-    },
 }
 
 _Opts.override_by_extension = {
@@ -32,6 +27,11 @@ _Opts.override_by_extension = {
         icon = "",
         color = "#81e043",
         name = "Log",
+    },
+    ["cpp"] = {
+        icon = "",
+        color = "#89B4FA",
+        name = "Cpp",
     },
 }
 

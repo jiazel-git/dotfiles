@@ -1,4 +1,4 @@
--- This file is automatically loaded by plugins.core
+-- Core 基础选项（由 core/init.lua 加载）
 vim.g.mapleader = " "
 
 -- line number
@@ -18,7 +18,7 @@ vim.opt.smartcase = true
 vim.opt.hlsearch = true
 
 vim.opt.scrolloff = 15
-vim.sidesscrolloff = 10
+vim.o.sidescrolloff = 10
 vim.opt.startofline = false
 
 vim.opt.conceallevel = 2

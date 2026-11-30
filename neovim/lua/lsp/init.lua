@@ -38,11 +38,11 @@ _LspOpts.servers = {
     gopls = require("lsp.servers.gopls"),
     clangd = require("lsp.servers.clangd"),
     cmake = require("lsp.servers.cmake"),
-    ruff = require("lsp.servers.pyright"),
+    ruff = require("lsp.servers.ruff"),
     jsonls = require("lsp.servers.jsonlsp"),
-    tsserver = require("lsp.servers.tsserver"),
+    ts_ls = require("lsp.servers.ts_ls"),
     rust_analyzer = require("lsp.servers.rust_analyzer"),
-    bash_ls = require("lsp.servers.bashls"),
+    bashls = require("lsp.servers.bashls"),
 }
 
 return {
@@ -51,9 +51,6 @@ return {
         "williamboman/mason.nvim",
         event = { "BufReadPre", "BufNewFile" },
         cmd = "Mason",
-        dependencies = {
-            "williamboman/mason-lspconfig.nvim",
-        },
         opts = _MasonOpts,
         config = function(_, opts)
             require("mason").setup(opts)
@@ -76,11 +73,9 @@ return {
         event = { "BufReadPre", "BufNewFile" },
         dependencies = {
             "saghen/blink.cmp",
-            { "MysticalDevil/inlay-hints.nvim", event = "LspAttach" },
         },
         opts = _LspOpts,
         config = function(_, opts)
-            require("inlay-hints").setup()
             vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
 
             local servers = opts.servers

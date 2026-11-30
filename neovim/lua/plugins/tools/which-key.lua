@@ -22,31 +22,21 @@ _Opts.show_help = false
 _Opts.show_keys = false
 
 _Opts.spec = {
-    { "<leader><tab>", group = "tabs" },
     { "<leader>b", group = "buffer" },
     { "<leader>c", group = "code" },
-    { "<leader>d", group = "debug" },
-    { "<leader>dp", group = "profiler" },
     { "<leader>f", group = "file/find" },
     { "<leader>g", group = "git" },
     { "<leader>gh", group = "hunks" },
     { "<leader>q", group = "quit/session" },
     { "<leader>s", group = "search" },
-    { "<leader>t", group = "terminal" },
     {
         "<leader>u",
         group = "ui",
         icon = { icon = "󰙵 ", color = "cyan" },
     },
-    {
-        "<leader>x",
-        group = "diagnostics/quickfix",
-        icon = { icon = "󱖫 ", color = "green" },
-    },
     { "[", group = "prev" },
     { "]", group = "next" },
     { "g", group = "goto" },
-    { "gs", group = "surround" },
     { "z", group = "fold" },
 }
 

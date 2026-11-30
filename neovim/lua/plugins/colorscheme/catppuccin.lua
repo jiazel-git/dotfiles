@@ -15,9 +15,7 @@ _Opts.integrations = {
         enabled = true,
         indentscope_color = "",
     },
-    barbar = true,
     mason = true,
-    notify = true,
     rainbow_delimiters = true,
     blink_cmp = {
         style = "bordered",
@@ -31,10 +29,6 @@ _Opts.integrations = {
         enabled = true,
         indentscope_color = "lavender",
     },
-    telescope = {
-        enabled = true,
-    },
-    lsp_trouble = true,
 }
 
 return {

@@ -12,6 +12,6 @@ _Opts = {
 
 return {
     "sphamba/smear-cursor.nvim",
-    lazy = false,
+    event = "VeryLazy",
     opts = _Opts,
 }

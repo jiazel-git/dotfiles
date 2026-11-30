@@ -1,7 +1,7 @@
 local wezterm = require('wezterm')
 local umath = require('utils.math')
 local Cells = require('utils.cells')
-local OptsValidator = require('utils.opts-validator')
+local OptsValidator = require('utils.opts_validator')
 
 ---@alias Event.RightStatusOptions { date_format?: string }
 

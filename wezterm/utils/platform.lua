@@ -1,36 +1,33 @@
 local wezterm = require('wezterm')
 
-local function is_found(str, pattern)
-    return string.find(str, pattern) ~= nil
-end
-
 ---@alias PlatformType 'windows' | 'linux' | 'mac'
 
----@return {os: PlatformType, is_win: boolean, is_linux: boolean, is_mac: boolean}
-local function platform()
-    local is_win = is_found(wezterm.target_triple, 'windows')
-    local is_linux = is_found(wezterm.target_triple, 'linux')
-    local is_mac = is_found(wezterm.target_triple, 'apple')
-    local os
-
-    if is_win then
-        os = 'windows'
-    elseif is_linux then
-        os = 'linux'
-    elseif is_mac then
-        os = 'mac'
-    else
-        error('Unknown platform')
-    end
-
-    return {
-        os = os,
-        is_win = is_win,
-        is_linux = is_linux,
-        is_mac = is_mac,
-    }
+---Check whether `needle` occurs in `haystack` as a plain substring (no Lua patterns)
+---@param haystack string
+---@param needle string
+---@return boolean
+local function contains(haystack, needle)
+    return string.find(haystack, needle, 1, true) ~= nil
 end
 
-local _platform = platform()
+local triple = wezterm.target_triple
 
-return _platform
+---@type PlatformType
+local os_name
+
+if contains(triple, 'windows') then
+    os_name = 'windows'
+elseif contains(triple, 'linux') then
+    os_name = 'linux'
+elseif contains(triple, 'apple') then
+    os_name = 'mac'
+else
+    error('utils.platform: unrecognized wezterm target_triple: ' .. tostring(triple))
+end
+
+return {
+    os = os_name,
+    is_win = os_name == 'windows',
+    is_linux = os_name == 'linux',
+    is_mac = os_name == 'mac',
+}

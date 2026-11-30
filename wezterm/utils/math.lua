@@ -1,15 +1,37 @@
 local M = {}
 
-M.clamp = function(x, min, max)
-    return x < min and min or (x > max and max or x)
+---Clamp `x` into the inclusive range [`min`, `max`]
+---@param x number
+---@param min number
+---@param max number
+---@return number
+function M.clamp(x, min, max)
+    if x < min then
+        return min
+    end
+
+    if x > max then
+        return max
+    end
+
+    return x
 end
 
-M.round = function(x, increment)
+---Round `x` to the nearest integer.
+---When `increment` is given, `x` is first snapped to a multiple of `increment`.
+---@param x number
+---@param increment? number
+---@return number
+function M.round(x, increment)
     if increment then
         return M.round(x / increment) * increment
     end
 
-    return x >= 0 and math.floor(x + 0.5) or math.ceil(x - 0.5)
+    if x >= 0 then
+        return math.floor(x + 0.5)
+    end
+
+    return math.ceil(x - 0.5)
 end
 
 return M

@@ -145,19 +145,27 @@ local keys = {
    {
       key = [[/]],
       mods = mod.SUPER_REV,
-      action = act.InputSelector({
-         title = 'InputSelector: Select Background',
-         choices = backdrops:choices(),
-         fuzzy = true,
-         fuzzy_description = 'Select Background: ',
-         action = wezterm.action_callback(function(window, _pane, idx)
-            if not idx then
-               return
-            end
-            ---@diagnostic disable-next-line: param-type-mismatch
-            backdrops:set_img(window, tonumber(idx))
-         end),
-      }),
+      -- `choices()` is built inside the callback on purpose: it triggers
+      -- wezterm.glob, which has to yield, and a yield is impossible while the
+      -- config is still being evaluated.
+      action = wezterm.action_callback(function(window, pane)
+         window:perform_action(
+            act.InputSelector({
+               title = 'InputSelector: Select Background',
+               choices = backdrops:choices(),
+               fuzzy = true,
+               fuzzy_description = 'Select Background: ',
+               action = wezterm.action_callback(function(window, _pane, idx)
+                  if not idx then
+                     return
+                  end
+                  ---@diagnostic disable-next-line: param-type-mismatch
+                  backdrops:set_img(window, tonumber(idx))
+               end),
+            }),
+            pane
+         )
+      end),
    },
    {
       key = 'b',
@@ -209,7 +217,7 @@ local keys = {
       action = act.ActivateKeyTable({
          name = 'resize_font',
          one_shot = false,
-         timemout_miliseconds = 1000,
+         timeout_milliseconds = 1000,
       }),
    },
    -- resize panes
@@ -219,7 +227,7 @@ local keys = {
       action = act.ActivateKeyTable({
          name = 'resize_pane',
          one_shot = false,
-         timemout_miliseconds = 1000,
+         timeout_milliseconds = 1000,
       }),
    },
 }

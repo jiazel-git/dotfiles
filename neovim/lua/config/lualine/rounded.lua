@@ -126,9 +126,9 @@ local function build_sections(colors)
                 source = diff_source,
                 symbols = { added = "+", modified = "~", removed = "-" },
                 diff_color = {
-                    added = { fg = colors.GREEN },
-                    modified = { fg = colors.YELLOW },
-                    removed = { fg = colors.RED },
+                    added = { fg = colors.GIT_ADD },
+                    modified = { fg = colors.GIT_CHANGE },
+                    removed = { fg = colors.GIT_DELETE },
                 },
             },
         },

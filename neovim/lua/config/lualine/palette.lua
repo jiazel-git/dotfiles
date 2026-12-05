@@ -28,6 +28,11 @@ function M.get()
         ROSEWATER = C.red,
         MAROON = C.red1,
 
+        -- Git status colors (same as gitsigns)
+        GIT_ADD = C.git.add,
+        GIT_CHANGE = C.git.change,
+        GIT_DELETE = C.git.delete,
+
         -- Surface colors
         BASE = C.black,
         MANTLE = C.bg_dark,

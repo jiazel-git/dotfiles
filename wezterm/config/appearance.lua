@@ -1,4 +1,4 @@
-local gpu_adapters = require('utils.gpu_adapter')
+local gpu_adapter_manager = require('utils.gpu_adapter')
 local background_manager = require('utils.background')
 local colors = require('colors')
 
@@ -6,9 +6,9 @@ return {
     max_fps = 120,
     front_end = 'WebGpu',
     webgpu_power_preference = 'HighPerformance',
-    webgpu_preferred_adapter = gpu_adapters:pick_best(),
-    -- webgpu_preferred_adapter = gpu_adapters:pick_manual('Dx12', 'IntegratedGpu'),
-    -- webgpu_preferred_adapter = gpu_adapters:pick_manual('Gl', 'Other'),
+    webgpu_preferred_adapter = gpu_adapter_manager:pick_best(),
+    -- webgpu_preferred_adapter = gpu_adapter_manager:pick_manual('Dx12', 'IntegratedGpu'),
+    -- webgpu_preferred_adapter = gpu_adapter_manager:pick_manual('Gl', 'Other'),
     underline_thickness = '1pt',
 
     -- cursor

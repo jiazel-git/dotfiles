@@ -5,69 +5,72 @@ math.randomseed(os.time())
 
 local GLOB_PATTERN = '*.{jpg,jpeg,png,gif,bmp,ico,tiff,pnm,dds,tga}'
 
----@class BackDrops
----@field current_idx number index of current image
----@field images string[] background images
----@field images_dir string directory of background images. Default is `wezterm.config_dir .. '/backdrops/'`
----@field focus_color string background color when in focus mode. Default is `colors.background`
----@field focus_on boolean focus mode on or off
----@field _scanned boolean whether `images` has been populated yet
-local BackDrops = {}
-BackDrops.__index = BackDrops
+---@class BackgroundManager
+---@field current_idx_ number index of current image, shared by all windows
+---@field images_ string[] background images
+---@field images_dir_ string directory of background images. Default is `wezterm.config_dir .. '/backgrounds/'`
+---@field focus_color_ string background color when in focus mode. Default is `colors.background`
+---@field focus_on_ boolean focus mode on or off, shared by all windows
+---@field scanned_ boolean whether `images_` has been populated yet
+local BackgroundManager = {}
+BackgroundManager.__index = BackgroundManager
 
----Initialise the backdrop controller.
+---Initialise the background controller.
 ---
 ---Deliberately does *not* scan for images: `wezterm.glob` has to yield, and
 ---yielding is impossible while `require()`'s C frame is on the stack (it raises
 ---"attempt to yield across a C-call boundary"). The scan happens lazily on the
 ---first key binding that needs it -- see `_ensure_scanned()`.
 ---@private
----@return BackDrops
-function BackDrops:init()
+---@return BackgroundManager
+function BackgroundManager:init()
     local initial = {
-        current_idx = 1,
-        images = {},
-        images_dir = wezterm.config_dir .. '/backdrops/',
-        focus_color = colors.background,
-        focus_on = false,
-        _scanned = false,
+        current_idx_ = 1,
+        images_ = {},
+        images_dir_ = wezterm.config_dir .. '/backgrounds/',
+        focus_color_ = colors.background,
+        focus_on_ = false,
+        scanned_ = false,
     }
 
     return setmetatable(initial, self)
 end
 
 ---@param path string directory of background images
----@return BackDrops
-function BackDrops:set_images_dir(path)
-    self.images_dir = path:gsub('/*$', '') .. '/'
+---@return BackgroundManager
+function BackgroundManager:set_images_dir(path)
+    self.images_dir_ = path:gsub('/*$', '') .. '/'
+    self.images_ = {}
+    self.current_idx_ = 1
+    self.scanned_ = false
     return self
 end
 
----Rescan `images_dir` for images.
+---Rescan `images_dir_` for images.
 ---
 ---Runs automatically on the first key binding that needs an image; calling it
 ---during config evaluation fails because `wezterm.glob` cannot yield there.
----@return BackDrops
-function BackDrops:set_images()
-    self.images = wezterm.glob(self.images_dir .. GLOB_PATTERN)
-    self._scanned = true
+---@return BackgroundManager
+function BackgroundManager:set_images()
+    self.images_ = wezterm.glob(self.images_dir_ .. GLOB_PATTERN)
+    self.scanned_ = true
 
-    -- keep the current selection valid if the directory shrank
-    if self.current_idx > #self.images then
-        self.current_idx = math.max(1, #self.images)
+    if #self.images_ == 0 then
+        wezterm.log_warn('BackgroundManager: no images found in ' .. self.images_dir_)
     end
 
-    if #self.images == 0 then
-        wezterm.log_warn('BackDrops: no images found in ' .. self.images_dir)
+    -- keep the current selection valid if the directory shrank
+    if self.current_idx_ > #self.images_ then
+        self.current_idx_ = math.max(1, #self.images_)
     end
 
     return self
 end
 
 ---@param focus_color string
----@return BackDrops
-function BackDrops:set_focus(focus_color)
-    self.focus_color = focus_color
+---@return BackgroundManager
+function BackgroundManager:set_focus(focus_color)
+    self.focus_color_ = focus_color
     return self
 end
 
@@ -77,32 +80,37 @@ end
 ---yielding is impossible while `require()`'s C frame is on the stack. Every
 ---caller of this runs from a key binding, well after the config has loaded.
 ---@private
-function BackDrops:_ensure_scanned()
-    if not self._scanned then
+function BackgroundManager:_ensure_scanned()
+    if not self.scanned_ then
         self:set_images()
     end
 end
 
----Warn once that there is nothing to cycle through
+---Warn that there is nothing to cycle through
 ---@private
 ---@return boolean true when an image is available
-function BackDrops:_has_images()
+function BackgroundManager:_has_images()
     self:_ensure_scanned()
 
-    if #self.images == 0 then
-        wezterm.log_warn(
-            'BackDrops: no images available in ' .. self.images_dir .. ' - ignoring the request'
-        )
+    if #self.images_ == 0 then
         return false
     end
 
     return true
 end
 
+---Whether `idx` is already shown as an image rather than hidden by focus mode
+---@private
+---@param idx number
+---@return boolean
+function BackgroundManager:_is_showing(idx)
+    return not self.focus_on_ and idx == self.current_idx_
+end
+
 ---@private
 ---@return table
-function BackDrops:_create_opts()
-    if #self.images == 0 then
+function BackgroundManager:_create_opts()
+    if #self.images_ == 0 then
         -- No image to layer on top of; emit the solid-colour layer instead so
         -- we never build a `{ File = nil }` background entry.
         return self:_create_focus_opts()
@@ -110,7 +118,7 @@ function BackDrops:_create_opts()
 
     return {
         {
-            source = { File = self.images[self.current_idx] },
+            source = { File = self.images_[self.current_idx_] },
             horizontal_align = 'Center',
         },
         {
@@ -126,10 +134,10 @@ end
 
 ---@private
 ---@return table
-function BackDrops:_create_focus_opts()
+function BackgroundManager:_create_focus_opts()
     return {
         {
-            source = { Color = self.focus_color },
+            source = { Color = self.focus_color_ },
             height = '120%',
             width = '120%',
             vertical_offset = '-10%',
@@ -141,11 +149,11 @@ end
 
 ---@param focus_on boolean?
 ---@return table
-function BackDrops:initial_options(focus_on)
+function BackgroundManager:initial_options(focus_on)
     focus_on = focus_on or false
-    assert(type(focus_on) == 'boolean', 'BackDrops:initial_options - Expected a boolean')
+    assert(type(focus_on) == 'boolean', 'BackgroundManager:initial_options - Expected a boolean')
 
-    self.focus_on = focus_on
+    self.focus_on_ = focus_on
     if focus_on then
         return self:_create_focus_opts()
     end
@@ -157,28 +165,22 @@ end
 ---
 ---Starts from the window's *current* overrides rather than building a fresh
 ---table, so other runtime overrides -- such as the tab bar toggle -- survive a
----backdrop change instead of being silently dropped.
+---background change instead of being silently dropped.
 ---@private
 ---@param window any
 ---@param background_opts table
-function BackDrops:_set_opt(window, background_opts)
+function BackgroundManager:_set_opt(window, background_opts)
     local overrides = window:get_config_overrides() or {}
     overrides.background = background_opts
     window:set_config_overrides(overrides)
 end
 
----@private
----@param window any
-function BackDrops:_set_focus_opt(window)
-    self:_set_opt(window, self:_create_focus_opts())
-end
-
 ---@return { id: string, label: string }[]
-function BackDrops:choices()
+function BackgroundManager:choices()
     self:_ensure_scanned()
 
     local choices = {}
-    for idx, file in ipairs(self.images) do
+    for idx, file in ipairs(self.images_) do
         table.insert(choices, {
             id = tostring(idx),
             label = file:match('([^/]+)$'),
@@ -189,83 +191,104 @@ end
 
 ---Switch to a random image
 ---@param window any? Wezterm window; when nil only the selection changes
-function BackDrops:random(window)
+function BackgroundManager:random(window)
     if not self:_has_images() then
         return
     end
 
-    self.current_idx = math.random(#self.images)
+    local idx = math.random(#self.images_)
+    if self:_is_showing(idx) then
+        return
+    end
 
+    self.current_idx_ = idx
     if window ~= nil then
+        self.focus_on_ = false
         self:_set_opt(window, self:_create_opts())
     end
 end
 
 ---@param window any Wezterm
-function BackDrops:cycle_forward(window)
+function BackgroundManager:cycle_forward(window)
     if not self:_has_images() then
         return
     end
 
-    if self.current_idx == #self.images then
-        self.current_idx = 1
-    else
-        self.current_idx = self.current_idx + 1
+    local idx = self.current_idx_ % #self.images_ + 1
+    if self:_is_showing(idx) then
+        return
     end
 
+    self.current_idx_ = idx
+    self.focus_on_ = false
     self:_set_opt(window, self:_create_opts())
 end
 
 ---@param window any Wezterm
-function BackDrops:cycle_back(window)
+function BackgroundManager:cycle_back(window)
     if not self:_has_images() then
         return
     end
 
-    if self.current_idx == 1 then
-        self.current_idx = #self.images
-    else
-        self.current_idx = self.current_idx - 1
+    local idx = (self.current_idx_ - 2) % #self.images_ + 1
+    if self:_is_showing(idx) then
+        return
     end
 
+    self.current_idx_ = idx
+    self.focus_on_ = false
     self:_set_opt(window, self:_create_opts())
 end
 
 ---@param window any
 ---@param idx number index of the `images` array
-function BackDrops:set_img(window, idx)
+function BackgroundManager:set_img(window, idx)
     if not self:_has_images() then
         return
     end
 
-    if idx < 1 or idx > #self.images then
+    if type(idx) ~= 'number' then
+        wezterm.log_error('BackgroundManager: expected a numeric index, got ' .. type(idx))
+        return
+    end
+
+    if idx < 1 or idx > #self.images_ then
         wezterm.log_error(
-            string.format('BackDrops: index %s out of range (1..%d)', tostring(idx), #self.images)
+            string.format(
+                'BackgroundManager: index %s out of range (1..%d)',
+                tostring(idx),
+                #self.images_
+            )
         )
         return
     end
 
-    self.current_idx = idx
+    if self:_is_showing(idx) then
+        return
+    end
+
+    self.current_idx_ = idx
+    self.focus_on_ = false
     self:_set_opt(window, self:_create_opts())
 end
 
 ---@param window any Wezterm
-function BackDrops:toggle_focus(window)
+function BackgroundManager:toggle_focus(window)
     -- Both directions need the image list: entering focus mode has to hide a
     -- real image, and leaving it has to come back to one.
     self:_ensure_scanned()
 
     local background_opts
 
-    if self.focus_on then
+    if self.focus_on_ then
         background_opts = self:_create_opts()
-        self.focus_on = false
+        self.focus_on_ = false
     else
         background_opts = self:_create_focus_opts()
-        self.focus_on = true
+        self.focus_on_ = true
     end
 
     self:_set_opt(window, background_opts)
 end
 
-return BackDrops:init()
+return BackgroundManager:init()

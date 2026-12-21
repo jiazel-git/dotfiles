@@ -1,5 +1,5 @@
 local gpu_adapters = require('utils.gpu_adapter')
-local backdrops = require('utils.backdrops')
+local background_manager = require('utils.background')
 local colors = require('colors')
 
 return {
@@ -22,7 +22,7 @@ return {
     colors = colors,
 
     -- background
-    --background = backdrops:initial_options(false), -- set to true if you want wezterm to start on focus mode
+    --background = background_manager:initial_options(false), -- set to true if you want wezterm to start on focus mode
     window_background_opacity = 0.9,
 
     -- scrollbar

@@ -1,6 +1,6 @@
 local wezterm = require('wezterm')
 local platform = require('utils.platform')
-local backdrops = require('utils.backdrops')
+local background_manager = require('utils.background')
 local act = wezterm.action
 
 local mod = {}
@@ -125,21 +125,21 @@ local keys = {
       key = [[/]],
       mods = mod.SUPER,
       action = wezterm.action_callback(function(window, _pane)
-         backdrops:random(window)
+         background_manager:random(window)
       end),
    },
    {
       key = [[,]],
       mods = mod.SUPER,
       action = wezterm.action_callback(function(window, _pane)
-         backdrops:cycle_back(window)
+         background_manager:cycle_back(window)
       end),
    },
    {
       key = [[.]],
       mods = mod.SUPER,
       action = wezterm.action_callback(function(window, _pane)
-         backdrops:cycle_forward(window)
+         background_manager:cycle_forward(window)
       end),
    },
    {
@@ -152,7 +152,7 @@ local keys = {
          window:perform_action(
             act.InputSelector({
                title = 'InputSelector: Select Background',
-               choices = backdrops:choices(),
+               choices = background_manager:choices(),
                fuzzy = true,
                fuzzy_description = 'Select Background: ',
                action = wezterm.action_callback(function(window, _pane, idx)
@@ -160,7 +160,7 @@ local keys = {
                      return
                   end
                   ---@diagnostic disable-next-line: param-type-mismatch
-                  backdrops:set_img(window, tonumber(idx))
+                  background_manager:set_img(window, tonumber(idx))
                end),
             }),
             pane
@@ -171,7 +171,7 @@ local keys = {
       key = 'b',
       mods = mod.SUPER,
       action = wezterm.action_callback(function(window, _pane)
-         backdrops:toggle_focus(window)
+         background_manager:toggle_focus(window)
       end)
    },
 

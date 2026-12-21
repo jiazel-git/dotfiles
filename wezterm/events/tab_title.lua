@@ -288,7 +288,7 @@ _M.setup = function(opts)
     -- CUSTOM EVENT
     -- Event listener to manually update the tab name
     wezterm.on('tabs.toggle-tab-bar', function(window, _pane)
-        -- Merge into the current overrides so a backdrop image or a runtime
+        -- Merge into the current overrides so a background image or a runtime
         -- opacity change is preserved when the tab bar is toggled.
         local overrides = window:get_config_overrides() or {}
         overrides.enable_tab_bar = not window:effective_config().enable_tab_bar

@@ -1,6 +1,7 @@
 local gpu_adapter_manager = require('utils.gpu_adapter')
 local background_manager = require('utils.background')
-local colors = require('colors')
+local fonts = require('config.fonts')
+local custom_colors = require('colors')
 
 return {
     max_fps = 120,
@@ -19,7 +20,7 @@ return {
     cursor_blink_rate = 0,
 
     -- color scheme
-    colors = colors,
+    colors = custom_colors,
 
     -- background
     --background = background_manager:initial_options(false), -- set to true if you want wezterm to start on focus mode
@@ -60,4 +61,11 @@ return {
         fade_out_duration_ms = 250,
         target = 'CursorColor',
     },
+
+    command_palette_font = fonts.font,
+    command_palette_font_size = fonts.font_size,
+    command_palette_line_height = 1.5,
+    command_palette_bg_color = custom_colors.background, -- 背景色
+    command_palette_fg_color = custom_colors.foreground, -- 文字颜色
+    ui_key_cap_rendering = 'AppleSymbols',
 }

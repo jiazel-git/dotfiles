@@ -1,6 +1,6 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.ls = {
+opts.ls = {
     lua_ls = {
         arguments_hl = "@comment",
     },
@@ -23,12 +23,12 @@ _Opts.ls = {
     fallback_extra_info_hl = "@comment",
 }
 
-_Opts.fallback_highlight = "@variable"
-_Opts.max_width = 60
+opts.fallback_highlight = "@variable"
+opts.max_width = 60
 
 return {
     "xzbdmw/colorful-menu.nvim",
     config = function()
-        require("colorful-menu").setup(_Opts)
+        require("colorful-menu").setup(opts)
     end,
 }

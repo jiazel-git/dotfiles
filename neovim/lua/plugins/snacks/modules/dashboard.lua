@@ -1,6 +1,6 @@
 math.randomseed(os.time())
 
-local header = require("config.dashboard").header
+local header = require("plugins.snacks.modules.dashboard_header").header
 
 return {
     enabled = true,

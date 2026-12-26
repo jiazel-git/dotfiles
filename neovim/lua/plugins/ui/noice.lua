@@ -1,12 +1,12 @@
 -- Noice options
-local _NoiceOpts = {}
+local noice_opts = {}
 
-_NoiceOpts.popupmenu = {
+noice_opts.popupmenu = {
     enable = false,
     backend = "nui",
 }
 
-_NoiceOpts.lsp = {
+noice_opts.lsp = {
     override = {
         ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
         ["vim.lsp.util.stylize_markdown"] = true,
@@ -17,7 +17,7 @@ _NoiceOpts.lsp = {
     },
 }
 
-_NoiceOpts.views = {
+noice_opts.views = {
     cmdline_popup = {
         position = {
             row = 3,
@@ -30,19 +30,19 @@ _NoiceOpts.views = {
     },
 }
 
-_NoiceOpts.cmdline = {
+noice_opts.cmdline = {
     enabled = true,
     view = "cmdline_popup",
 }
 
-_NoiceOpts.presets = {
+noice_opts.presets = {
     bottom_search = false,
     command_palette = true,
     long_message_to_split = true,
     lsp_doc_border = true,
 }
 
-_NoiceOpts.routes = {
+noice_opts.routes = {
     {
         filter = { event = "msg_show", kind = "search_count" },
         opts = { skip = true },
@@ -53,29 +53,12 @@ _NoiceOpts.routes = {
     },
 }
 
--- LazyDev options
-local _LazyDevOpts = {}
-
-_LazyDevOpts.library = {
-    { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-}
-
 return {
-    -- noice
-    {
-        "folke/noice.nvim",
-        event = "VeryLazy",
-        opts = _NoiceOpts,
-        keys = require("keymaps.ui.ui"),
-        dependencies = {
-            "MunifTanjim/nui.nvim",
-        },
-    },
-
-    -- lazydev
-    {
-        "folke/lazydev.nvim",
-        ft = "lua",
-        opts = _LazyDevOpts,
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    opts = noice_opts,
+    keys = require("keymaps.noice"),
+    dependencies = {
+        "MunifTanjim/nui.nvim",
     },
 }

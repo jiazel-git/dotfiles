@@ -1,9 +1,11 @@
 -- LSP 层入口（lazy spec）
--- 约定：lsp/ 顶层只放本文件；辅助模块放 lsp/lib/，服务器配置放 lsp/servers/
--- Mason
-local _MasonOpts = {}
+-- 约定：lsp/ 顶层只放本文件；服务器配置放 lsp/servers/
+local icons = require("util.icons")
 
-_MasonOpts.ensure_installed = {
+-- Mason
+local mason_opts = {}
+
+mason_opts.ensure_installed = {
     "lua-language-server",
     "stylua",
     "gopls",
@@ -12,6 +14,7 @@ _MasonOpts.ensure_installed = {
     "cmakelang",
     "cmakelint",
     "ruff",
+    "pyright",
     "json-lsp",
     "typescript-language-server",
     "rust-analyzer",
@@ -20,25 +23,40 @@ _MasonOpts.ensure_installed = {
     "prettier",
 }
 
-_MasonOpts.ui = {
+mason_opts.ui = {
     icons = {
-        package_installed = "✓",
-        package_pending = "➜",
-        package_uninstalled = "✗",
+        package_installed = icons.PACKAGE_INSTALLED,
+        package_pending = icons.PACKAGE_PENDING,
+        package_uninstalled = icons.PACKAGE_UNINSTALLED,
     },
 }
 
 -- LSP options
-local _LspOpts = {}
+local lsp_opts = {}
 
-_LspOpts.diagnostics = require("lsp.lib.diagnostics")
+lsp_opts.diagnostics = {
+    underline = true,
+    update_in_insert = false,
+    virtual_text = {
+        spacing = 4,
+        source = "if_many",
+        prefix = function(diagnostic)
+            return icons.diagnostics_by_severity[diagnostic.severity] or "● "
+        end,
+    },
+    severity_sort = true,
+    signs = {
+        text = icons.diagnostics_by_severity,
+    },
+}
 
-_LspOpts.servers = {
+lsp_opts.servers = {
     lua_ls = require("lsp.servers.lua_ls"),
     gopls = require("lsp.servers.gopls"),
     clangd = require("lsp.servers.clangd"),
     cmake = require("lsp.servers.cmake"),
     ruff = require("lsp.servers.ruff"),
+    pyright = require("lsp.servers.pyright"),
     jsonls = require("lsp.servers.jsonlsp"),
     ts_ls = require("lsp.servers.ts_ls"),
     rust_analyzer = require("lsp.servers.rust_analyzer"),
@@ -51,7 +69,7 @@ return {
         "williamboman/mason.nvim",
         event = { "BufReadPre", "BufNewFile" },
         cmd = "Mason",
-        opts = _MasonOpts,
+        opts = mason_opts,
         config = function(_, opts)
             require("mason").setup(opts)
             local mr = require("mason-registry")
@@ -74,7 +92,7 @@ return {
         dependencies = {
             "saghen/blink.cmp",
         },
-        opts = _LspOpts,
+        opts = lsp_opts,
         config = function(_, opts)
             vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
 
@@ -100,6 +118,6 @@ return {
                 setup(server)
             end
         end,
-        keys = require("keymaps.lsp.init"),
+        keys = require("keymaps.lsp"),
     },
 }

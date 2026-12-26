@@ -24,6 +24,10 @@ M.DIAGNOSTICS = {
     HINT = "»",
 }
 
+M.PACKAGE_INSTALLED = "✓"
+M.PACKAGE_PENDING = "➜"
+M.PACKAGE_UNINSTALLED = "✗"
+
 M.diagnostics_by_name = {
     Error = M.DIAGNOSTICS.ERROR,
     Warn = M.DIAGNOSTICS.WARN,

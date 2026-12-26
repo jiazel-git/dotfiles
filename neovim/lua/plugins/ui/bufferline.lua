@@ -1,6 +1,6 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.options = {
+opts.options = {
     offsets = {
         {
             filetype = "neo-tree",
@@ -18,7 +18,7 @@ _Opts.options = {
     },
     diagnostics = "nvim_lsp",
     diagnostics_indicator = function(_, _, diagnostics_dict, _)
-        local icons = require("config.icons").diagnostics_by_name
+        local icons = require("util.icons").diagnostics_by_name
         local s = ""
         for name, icon in pairs(icons) do
             -- bufferline uses: error, warning, info, hint
@@ -41,8 +41,8 @@ _Opts.options = {
 return {
     "akinsho/bufferline.nvim",
     event = "VeryLazy",
-    keys = require("keymaps.ui.bufferline"),
-    opts = _Opts,
+    keys = require("keymaps.bufferline"),
+    opts = opts,
     config = function(_, opts)
         local has_catppuccin, _ = pcall(require, "catppuccin")
         if has_catppuccin then

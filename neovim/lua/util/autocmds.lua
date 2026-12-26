@@ -35,6 +35,6 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 vim.api.nvim_create_autocmd({ "ColorScheme" }, {
     pattern = "*",
     callback = function()
-        require("core.highlights").set()
+        require("util.highlights").set()
     end,
 })

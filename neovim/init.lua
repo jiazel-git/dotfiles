@@ -1,4 +1,3 @@
-require("core")
+require("util")
 
-local colorscheme = require("config.colorscheme")
-vim.cmd.colorscheme(colorscheme.Tokyonight)
+vim.cmd.colorscheme("tokyonight")

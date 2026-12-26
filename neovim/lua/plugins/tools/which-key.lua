@@ -1,12 +1,12 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.status = {
+opts.status = {
     show = false,
 }
 
-_Opts.preset = "modern"
+opts.preset = "modern"
 
-_Opts.win = {
+opts.win = {
     no_overlap = false,
     width = 0.5,
     col = 0.5,
@@ -18,10 +18,10 @@ _Opts.win = {
     },
 }
 
-_Opts.show_help = false
-_Opts.show_keys = false
+opts.show_help = false
+opts.show_keys = false
 
-_Opts.spec = {
+opts.spec = {
     { "<leader>b", group = "buffer" },
     { "<leader>c", group = "code" },
     { "<leader>f", group = "file/find" },
@@ -40,13 +40,13 @@ _Opts.spec = {
     { "z", group = "fold" },
 }
 
-_Opts.expand = function(node)
+opts.expand = function(node)
     return not node.desc
 end
 
 return {
     "folke/which-key.nvim",
     event = "VeryLazy",
-    opts = _Opts,
-    keys = require("keymaps.tools.which-key"),
+    opts = opts,
+    keys = require("keymaps.which-key"),
 }

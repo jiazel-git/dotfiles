@@ -1,5 +1,5 @@
-local _Opts = {}
-_Opts = {
+local opts = {}
+opts = {
     particles_enabled = true,
     particle_max_num = 200,
     stiffness = 0.5,
@@ -13,5 +13,5 @@ _Opts = {
 return {
     "sphamba/smear-cursor.nvim",
     event = "VeryLazy",
-    opts = _Opts,
+    opts = opts,
 }

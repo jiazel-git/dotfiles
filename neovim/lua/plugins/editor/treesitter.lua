@@ -1,8 +1,8 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.auto_install = true
+opts.auto_install = true
 
-_Opts.ensure_installed = {
+opts.ensure_installed = {
     "bash",
     "c",
     "diff",
@@ -29,14 +29,14 @@ _Opts.ensure_installed = {
     "yaml",
 }
 
-_Opts.sync_install = false
+opts.sync_install = false
 
-_Opts.highlight = { enable = true }
-_Opts.indent = { enable = true }
+opts.highlight = { enable = true }
+opts.indent = { enable = true }
 
 return {
     "nvim-treesitter/nvim-treesitter",
     event = { "BufReadPost", "BufNewFile" },
     build = ":TSUpdate",
-    opts = _Opts,
+    opts = opts,
 }

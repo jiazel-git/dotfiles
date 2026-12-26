@@ -1,18 +1,18 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.close_if_last_window = false
-_Opts.popup_border_style = "rounded"
-_Opts.enable_git_status = true
-_Opts.enable_diagnostics = true
+opts.close_if_last_window = false
+opts.popup_border_style = "rounded"
+opts.enable_git_status = true
+opts.enable_diagnostics = true
 
-_Opts.open_files_do_not_replace_types = {
+opts.open_files_do_not_replace_types = {
     "terminal",
     "qf",
 }
 
-_Opts.open_files_using_relative_paths = true
+opts.open_files_using_relative_paths = true
 
-_Opts.default_component_configs = {
+opts.default_component_configs = {
     container = {
         enable_character_fade = true,
     },
@@ -28,7 +28,7 @@ _Opts.default_component_configs = {
     },
 }
 
-_Opts.filesystem = {
+opts.filesystem = {
     follow_current_file = {
         enabled = false,
     },
@@ -63,6 +63,6 @@ return {
         },
     },
     cmd = "Neotree",
-    opts = _Opts,
-    keys = require("keymaps.nav.neo_tree"),
+    opts = opts,
+    keys = require("keymaps.neo_tree"),
 }

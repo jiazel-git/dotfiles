@@ -1,6 +1,6 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.cmake_compile_commands_options = {
+opts.cmake_compile_commands_options = {
     action = "none",
 }
 
@@ -25,5 +25,5 @@ return {
             callback = check,
         })
     end,
-    opts = _Opts,
+    opts = opts,
 }

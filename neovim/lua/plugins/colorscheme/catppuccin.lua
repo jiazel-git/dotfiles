@@ -1,13 +1,13 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.transparent_background = true
+opts.transparent_background = true
 
-_Opts.float = {
+opts.float = {
     transparent = true,
     solid = true,
 }
 
-_Opts.integrations = {
+opts.integrations = {
     gitsigns = true,
     neotree = true,
     treesitter = true,
@@ -36,7 +36,7 @@ return {
     name = "catppuccin",
     priority = 1000,
     event = "VeryLazy",
-    opts = _Opts,
+    opts = opts,
     config = function(_, opts)
         require("catppuccin").setup(opts)
     end,

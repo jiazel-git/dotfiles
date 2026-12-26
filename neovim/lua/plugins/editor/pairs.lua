@@ -1,15 +1,15 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.modes = { insert = true, command = true, terminal = false }
-_Opts.skip_next = [=[[%w%%%'%[%"%.%`%$]]=]
-_Opts.skip_ts = { "string" }
-_Opts.skip_unbalanced = true
-_Opts.markdown = true
+opts.modes = { insert = true, command = true, terminal = false }
+opts.skip_next = [=[[%w%%%'%[%"%.%`%$]]=]
+opts.skip_ts = { "string" }
+opts.skip_unbalanced = true
+opts.markdown = true
 
 return {
     "echasnovski/mini.pairs",
     event = "VeryLazy",
-    opts = _Opts,
+    opts = opts,
     config = function(_, opts)
         require("mini.pairs").setup(opts)
     end,

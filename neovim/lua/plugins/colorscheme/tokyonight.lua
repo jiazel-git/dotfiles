@@ -1,12 +1,12 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.transparent = true
+opts.transparent = true
 
-_Opts.plugins = {
+opts.plugins = {
     all = true,
 }
 
-_Opts.styles = {
+opts.styles = {
     floats = "transparent",
     sidebars = "transparent",
 }
@@ -15,7 +15,7 @@ return {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
-    opts = _Opts,
+    opts = opts,
     config = function(_, opts)
         require("tokyonight").setup(opts)
     end,

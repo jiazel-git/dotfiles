@@ -1,12 +1,12 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.cn = {
+opts.cn = {
     enabled = true,
     translator = true,
     translate_problems = true,
 }
 
-_Opts.injector = {
+opts.injector = {
     ["cpp"] = {
         imports = function()
             return { "#include <bits/stdc++.h>", "using namespace std;" }
@@ -23,5 +23,5 @@ return {
         "MunifTanjim/nui.nvim",
     },
     cmd = { "Leet" },
-    opts = _Opts,
+    opts = opts,
 }

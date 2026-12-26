@@ -1,4 +1,4 @@
--- Core 基础选项（由 core/init.lua 加载）
+-- 基础选项（由 util/init.lua 加载）
 vim.g.mapleader = " "
 
 -- line number

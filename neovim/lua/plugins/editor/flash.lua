@@ -1,12 +1,12 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.prompt = {
+opts.prompt = {
     enabled = false,
 }
 
 return {
     "folke/flash.nvim",
     event = "VeryLazy",
-    opts = _Opts,
-    keys = require("keymaps.editor.flash"),
+    opts = opts,
+    keys = require("keymaps.flash"),
 }

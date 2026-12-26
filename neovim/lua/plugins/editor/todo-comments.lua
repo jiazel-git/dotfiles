@@ -1,4 +1,4 @@
-local _Opts = {}
+local opts = {}
 
 -- TODO:
 -- FIX:
@@ -13,6 +13,6 @@ return {
     "folke/todo-comments.nvim",
     event = "BufReadPost",
     dependencies = { "nvim-lua/plenary.nvim" },
-    opts = _Opts,
-    keys = require("keymaps.editor.todo-comments"),
+    opts = opts,
+    keys = require("keymaps.todo-comments"),
 }

@@ -1,6 +1,6 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.keymap = {
+opts.keymap = {
     preset = "none",
     ["<S-space>"] = {
         "show",
@@ -20,7 +20,7 @@ _Opts.keymap = {
     --["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
 }
 
-_Opts.completion = {
+opts.completion = {
     documentation = {
         auto_show = true,
         window = {
@@ -55,14 +55,14 @@ _Opts.completion = {
     },
 }
 
-_Opts.signature = {
+opts.signature = {
     enabled = true,
     window = {
         show_documentation = true,
     },
 }
 
-_Opts.cmdline = {
+opts.cmdline = {
     completion = {
         menu = {
             auto_show = true,
@@ -78,5 +78,5 @@ return {
         "xzbdmw/colorful-menu.nvim",
     },
     version = "1.*",
-    opts = _Opts,
+    opts = opts,
 }

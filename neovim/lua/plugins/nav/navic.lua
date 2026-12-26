@@ -1,8 +1,8 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.highlight = true
+opts.highlight = true
 
-_Opts.lsp = {
+opts.lsp = {
     auto_attach = true,
     preference = {
         "clangd",
@@ -18,7 +18,7 @@ return {
     "SmiteshP/nvim-navic",
     event = "LspAttach",
     dependencies = { "neovim/nvim-lspconfig" },
-    opts = _Opts,
+    opts = opts,
     init = function()
         vim.opt.winbar = "%{%v:lua.require'nvim-navic'.get_location()%}"
     end,

@@ -2,7 +2,7 @@
 local keymaps = {}
 
 for _, module in ipairs({ "find", "grep", "search", "lsp", "git" }) do
-    vim.list_extend(keymaps, require("keymaps.core.snacks." .. module))
+    vim.list_extend(keymaps, require("keymaps.snacks." .. module))
 end
 
 return keymaps

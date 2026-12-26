@@ -1,4 +1,4 @@
-local diagnostics = require("config.icons").diagnostics_by_name
+local diagnostics = require("util.icons").diagnostics_by_name
 
 return {
     enabled = true,

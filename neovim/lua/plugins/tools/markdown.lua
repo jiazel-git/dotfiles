@@ -1,11 +1,11 @@
-local _RenderMarkdown = {
+local render_markdown = {
     "MeanderingProgrammer/render-markdown.nvim",
     dependencies = {
         "nvim-treesitter/nvim-treesitter",
         "nvim-tree/nvim-web-devicons",
     },
     lazy = false,
-    keys = require("keymaps.tools.markdown"),
+    keys = require("keymaps.markdown"),
     opts = {
         code = {
             disable_background = true,
@@ -15,5 +15,5 @@ local _RenderMarkdown = {
 }
 
 return {
-    _RenderMarkdown,
+    render_markdown,
 }

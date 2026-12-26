@@ -1,6 +1,6 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.override = {
+opts.override = {
     zsh = {
         icon = "",
         color = "#428850",
@@ -9,12 +9,12 @@ _Opts.override = {
     },
 }
 
-_Opts.color_icons = true
-_Opts.default = true
-_Opts.strict = true
-_Opts.variant = "light|dark"
+opts.color_icons = true
+opts.default = true
+opts.strict = true
+opts.variant = "light|dark"
 
-_Opts.override_by_filename = {
+opts.override_by_filename = {
     [".gitignore"] = {
         icon = "",
         color = "#f1502f",
@@ -22,7 +22,7 @@ _Opts.override_by_filename = {
     },
 }
 
-_Opts.override_by_extension = {
+opts.override_by_extension = {
     ["log"] = {
         icon = "",
         color = "#81e043",
@@ -37,5 +37,5 @@ _Opts.override_by_extension = {
 
 return {
     "nvim-tree/nvim-web-devicons",
-    opts = _Opts,
+    opts = opts,
 }

@@ -1,6 +1,6 @@
-local _Opts = {}
+local opts = {}
 
-_Opts.formatters_by_ft = {
+opts.formatters_by_ft = {
     lua = { "stylua" },
     json = { "prettier" },
     css = { "prettier" },
@@ -11,7 +11,7 @@ _Opts.formatters_by_ft = {
     bash = { "shfmt" },
 }
 
-_Opts.format_on_save = {
+opts.format_on_save = {
     timeout_ms = 500,
     lsp_format = "fallback",
 }
@@ -20,5 +20,5 @@ return {
     "stevearc/conform.nvim",
     event = "BufWritePre",
     dependencies = { "mason.nvim" },
-    opts = _Opts,
+    opts = opts,
 }

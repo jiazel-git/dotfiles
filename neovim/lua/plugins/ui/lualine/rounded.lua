@@ -1,7 +1,7 @@
 -- Tokyo Night colors, horizon-style layout with powerline separators
 local M = {}
 
-local icons = require("config.icons")
+local icons = require("util.icons")
 
 local MODE_NAMES = {
     n = "NORMAL",
@@ -196,7 +196,7 @@ local function build_sections(colors)
 end
 
 function M.setup()
-    local colors = require("config.lualine.palette").get()
+    local colors = require("plugins.ui.lualine.palette").get()
 
     return {
         options = {

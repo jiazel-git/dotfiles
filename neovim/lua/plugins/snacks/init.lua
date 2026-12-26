@@ -22,7 +22,7 @@ local default_enabled = {
 
 local opts = {}
 for _, name in ipairs(configured) do
-    opts[name] = require("plugins.core.snacks." .. name)
+    opts[name] = require("plugins.snacks.modules." .. name)
 end
 for _, name in ipairs(default_enabled) do
     opts[name] = {}
@@ -34,6 +34,6 @@ return {
         priority = 1000,
         lazy = false,
         opts = opts,
-        keys = require("keymaps.core.snacks"),
+        keys = require("keymaps.snacks"),
     },
 }

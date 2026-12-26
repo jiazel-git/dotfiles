@@ -17,7 +17,7 @@ function M.set()
 
     set_hl(0, "Winbar", { bg = "NONE" })
     set_hl(0, "WinbarNC", { bg = "NONE" })
-    set_hl(0, "LspInlayHint", { bg = "NONE" })
+    set_hl(0, "LspInlayHint", { fg = "#636da6", bg = "NONE" })
     set_hl(0, "Pmenu", { bg = "NONE" })
     set_hl(0, "PmenuSbar", { bg = "NONE" })
     set_hl(0, "PmenuThumb", { bg = "NONE" })

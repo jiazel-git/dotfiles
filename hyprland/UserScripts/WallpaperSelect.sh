@@ -120,11 +120,9 @@ set_sddm_wallpaper() {
 			killall yad
 		fi
 
-		if yad --info --text="Set current wallpaper as SDDM background?\n\nNOTE: This only applies to SIMPLE SDDM v2 Theme" \
+		if yad --text="Set current wallpaper as SDDM background?\n\nNOTE: This only applies to SIMPLE SDDM v2 Theme" \
 			--text-align=left \
 			--title="SDDM Background" \
-			--timeout=5 \
-			--timeout-indicator=right \
 			--button="yes:0" \
 			--button="no:1"; then
 

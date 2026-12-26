@@ -30,7 +30,7 @@ hl.config({
 
 		tablet = {
 			transform = 0,
-			left_handed = 0,
+			left_handed = false,
 		},
 	},
 

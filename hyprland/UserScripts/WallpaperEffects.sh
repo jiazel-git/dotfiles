@@ -123,14 +123,12 @@ if [[ -n "$choice" ]]; then
 				killall yad
 			fi
 
-			if yad --info --text="Set current wallpaper as SDDM background?\n\nNOTE: This only applies to SIMPLE SDDM v2 Theme" \
-				--text-align=left \
-				--title="SDDM Background" \
-				--timeout=5 \
-				--timeout-indicator=right \
-				--button="yad-yes:0" \
-				--button="yad-no:1" \
-				; then
+		if yad --text="Set current wallpaper as SDDM background?\n\nNOTE: This only applies to SIMPLE SDDM v2 Theme" \
+			--text-align=left \
+			--title="SDDM Background" \
+			--button="yad-yes:0" \
+			--button="yad-no:1" \
+			; then
 
 				# Check if terminal exists
 				if ! command -v "$terminal" &>/dev/null; then

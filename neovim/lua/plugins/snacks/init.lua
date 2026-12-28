@@ -34,6 +34,10 @@ return {
         priority = 1000,
         lazy = false,
         opts = opts,
+        config = function(_, plugin_opts)
+            require("snacks").setup(plugin_opts)
+            vim.o.statuscolumn = [[%!v:lua.require'util.statuscolumn'.get()]]
+        end,
         keys = require("keymaps.snacks"),
     },
 }

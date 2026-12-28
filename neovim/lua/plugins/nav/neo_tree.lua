@@ -26,6 +26,19 @@ opts.default_component_configs = {
     type = {
         enabled = false,
     },
+    icon = {
+        provider = function(icon, node)
+            if node.type == "file" or node.type == "terminal" then
+                local name = node.type == "terminal" and "terminal" or node.name
+                local ok, icons = pcall(require, "mini.icons")
+                if ok then
+                    local file_icon, hl = icons.get("file", name)
+                    icon.text = file_icon or icon.text
+                    icon.highlight = hl or icon.highlight
+                end
+            end
+        end,
+    },
 }
 
 opts.filesystem = {
@@ -39,7 +52,6 @@ return {
     branch = "v3.x",
     dependencies = {
         "nvim-lua/plenary.nvim",
-        "nvim-tree/nvim-web-devicons",
         "MunifTanjim/nui.nvim",
         {
             "s1n7ax/nvim-window-picker",

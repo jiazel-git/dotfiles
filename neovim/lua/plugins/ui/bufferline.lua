@@ -16,6 +16,19 @@ opts.options = {
     indicator = {
         style = "underline",
     },
+    get_element_icon = function(element)
+        local icons = require("mini.icons")
+        if element.directory then
+            return icons.get("directory", element.path)
+        end
+        if element.filetype then
+            local icon, hl = icons.get("filetype", element.filetype)
+            if icon then
+                return icon, hl
+            end
+        end
+        return icons.get("file", vim.fn.fnamemodify(element.path, ":t"))
+    end,
     diagnostics = "nvim_lsp",
     diagnostics_indicator = function(_, _, diagnostics_dict, _)
         local icons = require("util.icons").diagnostics_by_name

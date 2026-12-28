@@ -29,12 +29,16 @@ function M.set()
     set_hl(0, "NeoTreeFloatTitle", defs.Pink)
     set_hl(0, "FloatTitle", defs.Pink)
     set_hl(0, "SnacksPickerPreviewTitle", defs.Pink)
-    set_hl(0, "LineNr", defs.Origin)
+    --set_hl(0, "LineNr", defs.Origin)
 
     local has_tokyonight = pcall(require, "tokyonight")
     if has_tokyonight then
         set_hl(0, "@markup.heading.1.markdown", { fg = "#82aaff", bg = "NONE" })
-        set_hl(0, "@markup.raw.markdown_inline", { fg = "#82aaff", bg = "NONE" })
+        set_hl(
+            0,
+            "@markup.raw.markdown_inline",
+            { fg = "#82aaff", bg = "NONE" }
+        )
         set_hl(0, "@markup.heading.2.markdown", { fg = "#ffc777", bg = "NONE" })
         set_hl(0, "@markup.heading.3.markdown", { fg = "#c3e88d", bg = "NONE" })
         set_hl(0, "@markup.heading.4.markdown", { fg = "#4fd6be", bg = "NONE" })

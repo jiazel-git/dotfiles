@@ -5,4 +5,9 @@ return {
     icons = {
         diagnostics = diagnostics,
     },
+    sources = {
+        explorer = {
+            title = "Explorer 󰐰",
+        },
+    },
 }

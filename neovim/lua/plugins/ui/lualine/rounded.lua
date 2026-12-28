@@ -72,22 +72,24 @@ local function lsp_name()
 end
 
 local function filetype_icon()
-    local ok, devicons = pcall(require, "nvim-web-devicons")
+    local ok, icons = pcall(require, "mini.icons")
     if not ok then
         return ""
     end
-    return devicons.get_icon_by_filetype(vim.bo.filetype, { default = false }) or ""
+    return icons.get("filetype", vim.bo.filetype) or ""
 end
 
 local function filetype_icon_color(fallback)
-    local ok, devicons = pcall(require, "nvim-web-devicons")
+    local ok, icons = pcall(require, "mini.icons")
     if not ok then
         return { fg = fallback }
     end
-    local _, hex = devicons.get_icon_color_by_filetype(vim.bo.filetype, {
-        default = true,
-    })
-    return { fg = hex or fallback }
+    local _, hl = icons.get("filetype", vim.bo.filetype)
+    local fg = hl and vim.api.nvim_get_hl(0, { name = hl, link = false }).fg
+    if not fg then
+        return { fg = fallback }
+    end
+    return { fg = string.format("#%06x", fg) }
 end
 
 local function mode_section(colors, accent)

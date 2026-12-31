@@ -64,4 +64,11 @@ return {
         end,
         desc = "LSP Workspace Symbols",
     },
+    {
+        "<leader>sL",
+        function()
+            require("snacks.picker").lsp_config()
+        end,
+        desc = "LSP Server Configs",
+    },
 }

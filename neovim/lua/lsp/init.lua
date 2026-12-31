@@ -19,6 +19,7 @@ mason_opts.ensure_installed = {
     "typescript-language-server",
     "rust-analyzer",
     "bash-language-server",
+    "marksman",
     "shfmt",
     "prettier",
 }
@@ -54,13 +55,14 @@ lsp_opts.servers = {
     lua_ls = require("lsp.servers.lua_ls"),
     gopls = require("lsp.servers.gopls"),
     clangd = require("lsp.servers.clangd"),
-    cmake = require("lsp.servers.cmake"),
+    cmake = {},
     ruff = require("lsp.servers.ruff"),
-    pyright = require("lsp.servers.pyright"),
-    jsonls = require("lsp.servers.jsonlsp"),
-    ts_ls = require("lsp.servers.ts_ls"),
-    rust_analyzer = require("lsp.servers.rust_analyzer"),
-    bashls = require("lsp.servers.bashls"),
+    pyright = {},
+    jsonls = {},
+    ts_ls = {},
+    rust_analyzer = {},
+    bashls = {},
+    marksman = {},
 }
 
 return {
@@ -97,26 +99,16 @@ return {
             vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
 
             local servers = opts.servers
-            local has_blink, blink = pcall(require, "blink.cmp")
-            local capabilities = vim.tbl_deep_extend(
-                "force",
-                {},
-                vim.lsp.protocol.make_client_capabilities(),
-                has_blink and blink.get_lsp_capabilities() or {},
-                opts.capabilities or {}
+            local capabilities = require("blink.cmp").get_lsp_capabilities(
+                opts.capabilities,
+                true
             )
 
-            local function setup(server)
-                local server_opts = vim.tbl_deep_extend("force", {
-                    capabilities = vim.deepcopy(capabilities),
-                }, servers[server] or {})
-                vim.lsp.config[server] = server_opts
-                vim.lsp.enable(server)
+            vim.lsp.config("*", { capabilities = capabilities })
+            for server, server_opts in pairs(servers) do
+                vim.lsp.config(server, server_opts)
             end
-
-            for server, _ in pairs(servers) do
-                setup(server)
-            end
+            vim.lsp.enable(vim.tbl_keys(servers))
         end,
         keys = require("keymaps.lsp"),
     },

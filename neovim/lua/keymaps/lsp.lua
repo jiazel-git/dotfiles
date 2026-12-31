@@ -16,20 +16,30 @@ return {
             vim.lsp.buf.format({ async = true })
         end,
         desc = "Format File",
-        mode = "v",
+        mode = { "n", "v" },
     },
     {
         "<leader>so",
         function()
-            vim.cmd("LspClangdSwitchSourceHeader")
+            if vim.fn.exists(":LspClangdSwitchSourceHeader") > 0 then
+                vim.cmd("LspClangdSwitchSourceHeader")
+            else
+                vim.notify("clangd is not attached", vim.log.levels.WARN)
+            end
         end,
+        ft = { "c", "c.doxygen", "cpp", "cpp.doxygen", "objc", "objcpp", "cuda" },
         desc = "Switch between source/header",
     },
     {
         "<leader>sh",
         function()
-            vim.cmd("LspClangdShowSymbolInfo")
+            if vim.fn.exists(":LspClangdShowSymbolInfo") > 0 then
+                vim.cmd("LspClangdShowSymbolInfo")
+            else
+                vim.notify("clangd is not attached", vim.log.levels.WARN)
+            end
         end,
+        ft = { "c", "c.doxygen", "cpp", "cpp.doxygen", "objc", "objcpp", "cuda" },
         desc = "Show symbol info",
     },
     {

@@ -31,6 +31,7 @@ local LSP_SHORT_NAMES = {
     sqlls = "sql",
     yamlls = "yml",
     cmake = "cmake",
+    marksman = "md",
 }
 
 local function mode_name()

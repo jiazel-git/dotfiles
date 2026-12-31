@@ -4,7 +4,7 @@ opts.formatters_by_ft = {
     lua = { "stylua" },
     json = { "prettier" },
     css = { "prettier" },
-    cmake = { "cmakelang" },
+    cmake = { "cmake_format" },
     python = { "ruff_format" },
     typescript = { "prettier" },
     rust = { "rustfmt" },
@@ -19,6 +19,5 @@ opts.format_on_save = {
 return {
     "stevearc/conform.nvim",
     event = "BufWritePre",
-    dependencies = { "mason.nvim" },
     opts = opts,
 }

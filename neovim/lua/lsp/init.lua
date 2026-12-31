@@ -2,36 +2,6 @@
 -- 约定：lsp/ 顶层只放本文件；服务器配置放 lsp/servers/
 local icons = require("util.icons")
 
--- Mason
-local mason_opts = {}
-
-mason_opts.ensure_installed = {
-    "lua-language-server",
-    "stylua",
-    "gopls",
-    "clangd",
-    "cmake-language-server",
-    "cmakelang",
-    "cmakelint",
-    "ruff",
-    "pyright",
-    "json-lsp",
-    "typescript-language-server",
-    "rust-analyzer",
-    "bash-language-server",
-    "marksman",
-    "shfmt",
-    "prettier",
-}
-
-mason_opts.ui = {
-    icons = {
-        package_installed = icons.PACKAGE_INSTALLED,
-        package_pending = icons.PACKAGE_PENDING,
-        package_uninstalled = icons.PACKAGE_UNINSTALLED,
-    },
-}
-
 -- LSP options
 local lsp_opts = {}
 
@@ -66,27 +36,6 @@ lsp_opts.servers = {
 }
 
 return {
-    -- mason
-    {
-        "williamboman/mason.nvim",
-        event = { "BufReadPre", "BufNewFile" },
-        cmd = "Mason",
-        opts = mason_opts,
-        config = function(_, opts)
-            require("mason").setup(opts)
-            local mr = require("mason-registry")
-
-            mr.refresh(function()
-                for _, tool in ipairs(opts.ensure_installed) do
-                    local pkg = mr.get_package(tool)
-                    if not pkg:is_installed() then
-                        pkg:install()
-                    end
-                end
-            end)
-        end,
-    },
-
     -- lspconfig
     {
         "neovim/nvim-lspconfig",

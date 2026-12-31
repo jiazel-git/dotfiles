@@ -1,8 +1,4 @@
-local opts = {}
-
-opts.auto_install = true
-
-opts.ensure_installed = {
+local parsers = {
     "bash",
     "c",
     "diff",
@@ -10,7 +6,6 @@ opts.ensure_installed = {
     "javascript",
     "jsdoc",
     "json",
-    "jsonc",
     "lua",
     "luadoc",
     "luap",
@@ -29,14 +24,16 @@ opts.ensure_installed = {
     "yaml",
 }
 
-opts.sync_install = false
-
-opts.highlight = { enable = true }
-opts.indent = { enable = true }
-
 return {
     "nvim-treesitter/nvim-treesitter",
-    event = { "BufReadPost", "BufNewFile" },
+    lazy = false,
     build = ":TSUpdate",
-    opts = opts,
+    config = function()
+        require("nvim-treesitter").install(parsers)
+        vim.api.nvim_create_autocmd("FileType", {
+            callback = function()
+                pcall(vim.treesitter.start)
+            end,
+        })
+    end,
 }

@@ -212,6 +212,7 @@ function M.setup()
             disabled_filetypes = {
                 statusline = { "neo-tree", "dashboard", "alpha" },
             },
+            globalstatus = true,
         },
         sections = build_sections(colors),
         inactive_sections = {
